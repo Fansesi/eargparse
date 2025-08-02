@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eargparse"
+version = "0.1.0"
+description = "Enhanced argparse experience"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Burak Sina Akbudak", email = "buraksinaakbudak@gmail.com"},
+]
+maintainers = [
+    {name = "Burak Sina Akbudak", email = "buraksinaakbudak@gmail.com"},
+]
+keywords = ["cli", "tool"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.8"
+
+# Core dependencies
+dependencies = [
+]
+
+# Console scripts - makes `eargparse` command available
+[project.scripts]
+eargparse = "eargparse.__main__:main"
+
+# URLs for the project
+[project.urls]
+Homepage = "https://github.com/Fansesi/eargparse"
+Repository = "https://github.com/Fansesi/eargparse.git"
+"Bug Tracker" = "https://github.com/Fansesi/eargparse/issues"
+
+# Setuptools configuration for src layout
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["eargparse*"]
+exclude = ["tests*"]
+
+# Coverage configuration
+[tool.coverage.run]
+source = ["src/eargparse"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__main__.py",
+]
+
+# Bandit security linter configuration
+[tool.bandit]
+exclude_dirs = ["tests"]
+skips = ["B101"]  # Skip assert_used test
+
+# Ruff configuration (alternative to flake8, faster)
+[tool.ruff]
+line-length = 80
+target-version = "py38"
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+# ignore = ["E501"]
+fixable = ["ALL"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]  # Allow unused imports in __init__.py
+"tests/**/*" = ["B011"]   # Allow assert False in tests
